@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>EmergencyLink | Response Network</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">E</div>
+      <div>
+        <h2>EmergencyLink</h2>
+        <small>RESPONSE NETWORK</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav id="navigation">
+      <button class="nav-item active" data-page="dashboard">◈ Overview</button>
+      <button class="nav-item" data-page="report">＋ Report Emergency</button>
+      <button class="nav-item" data-page="incidents">▤ Incidents</button>
+      <button class="nav-item" data-page="helpers">♧ Helper Network</button>
+      <button class="nav-item" data-page="responders">✚ Responders</button>
+      <button class="nav-item" data-page="map">⌖ Emergency Map</button>
+      <button class="nav-item" data-page="resources">▦ Resources & Shelters</button>
+      <button class="nav-item" data-page="requests">⇄ Resource Requests</button>
+      <button class="nav-item" data-page="missing">◎ Missing Persons</button>
+      <button class="nav-item" data-page="routes">➜ Safe Routes</button>
+    </nav>
+
+    <div class="nav-label">INTELLIGENCE</div>
+    <nav>
+      <button class="nav-item" data-page="assistant">✧ AI Assistant</button>
+      <button class="nav-item" data-page="analytics">▥ Analytics</button>
+      <button class="nav-item" data-page="simulator">◉ Emergency Simulator</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="network-status">
+        <span class="status-dot"></span>
+        DEMO NETWORK ONLINE
+      </div>
+      <small>EmergencyLink Prototype v1.0</small>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div>
+        <small>WORKSPACE /</small>
+        <strong id="pageTitle">Overview</strong>
+      </div>
+      <div class="topbar-right">
+        <span class="demo-label">DEMO ENVIRONMENT</span>
+        <div class="avatar">EL</div>
+      </div>
+    </header>
+
+    <div class="page-container">
+
+      <section class="page active" id="dashboard">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">SCHOOL RESPONSE NETWORK</p>
+            <h1>Command Centre</h1>
+            <p>Monitor incidents, resources and response activity.</p>
+          </div>
+          <button class="primary-button" data-go="report">+ New Report</button>
+        </div>
+
+        <div class="demo-banner">
+          <strong>Prototype environment</strong>
+          <p>This student-built demonstration uses fictional data. It is not a live emergency service.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Active Incidents</span>
+            <h2 id="activeCount">04</h2>
+            <small>Demo records</small>
+          </article>
+          <article class="stat-card">
+            <span>People Affected</span>
+            <h2 id="affectedCount">128</h2>
+            <small>Illustrative total</small>
+          </article>
+          <article class="stat-card">
+            <span>Available Helpers</span>
+            <h2 id="helperCount">26</h2>
+            <small>Sample availability</small>
+          </article>
+          <article class="stat-card">
+            <span>Resolved Today</span>
+            <h2 id="resolvedCount">12</h2>
+            <small>Demo records</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <h3>Priority Incidents</h3>
+            <div id="priorityList"></div>
+          </article>
+          <article class="panel">
+            <h3>Recent Activity</h3>
+            <div id="activityList"></div>
+          </article>
+          <article class="panel">
+            <h3>Network Readiness</h3>
+            <div id="readiness"></div>
+          </article>
+          <article class="panel">
+            <h3>About EmergencyLink</h3>
+            <p>A unified demonstration platform for emergency reporting, incident coordination, resource management and response intelligence.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="report">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">INCIDENT INTAKE</p>
+            <h1>Report an Emergency</h1>
+            <p>Create a structured demonstration incident.</p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <h3>Incident Information</h3>
+            <form id="reportForm">
+              <label>Incident Title</label>
+              <input name="title" required placeholder="Enter incident title">
+
+              <label>Category</label>
+              <select name="category" required>
+                <option value="">Choose category</option>
+                <option>Medical</option>
+                <option>Fire</option>
+                <option>Flooding</option>
+                <option>Road Hazard</option>
+                <option>Infrastructure</option>
+                <option>Other</option>
+              </select>
+
+              <label>Demo Location</label>
+              <input name="location" required placeholder="Example: Zone A">
+
+              <label>People Affected</label>
+              <input name="affected" type="number" min="0" value="1">
+
+              <label>Description</label>
+              <textarea name="description" rows="4" required placeholder="Describe the situation"></textarea>
+
+              <button class="primary-button" type="submit">Submit Demo Report</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <h3>Incident Intelligence</h3>
+            <div id="triagePreview">
+              <p>Submit a report to see a basic rule-based demonstration assessment.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="incidents">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">OPERATIONS</p>
+            <h1>Incident Management</h1>
+            <p>Review and manage demonstration reports.</p>
+          </div>
+        </div>
+        <input id="incidentSearch" placeholder="Search incidents...">
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Incident</th><th>Category</th>
+                <th>Location</th><th>Priority</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="incidentTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page" id="helpers">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">NETWORK MANAGEMENT</p>
+            <h1>Helper Network</h1>
+            <p>Sample volunteer profiles and skills.</p>
+          </div>
+          <button class="primary-button" id="addHelper">+ Add Demo Helper</button>
+        </div>
+        <div class="panel" id="helperDirectory"></div>
+      </section>
+
+      <section class="page" id="responders">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">RESPONSE COORDINATION</p>
+            <h1>Responder Management</h1>
+            <p>Illustrative response units and assignments.</p>
+          </div>
+        </div>
+        <div class="panel" id="responderDirectory"></div>
+      </section>
+
+      <section class="page" id="map">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">SITUATIONAL AWARENESS</p>
+            <h1>Emergency Map</h1>
+            <p>Geographic visualisation workspace.</p>
+          </div>
+        </div>
+        <div class="panel map-placeholder">
+          <h2>⌖ Map Integration Workspace</h2>
+          <p>Map layers, incident markers and resource locations will be integrated here.</p>
+          <small>No real locations or live tracking are displayed.</small>
+        </div>
+      </section>
+
+      <section class="page" id="resources">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">RESOURCE COORDINATION</p>
+            <h1>Resources & Shelters</h1>
+            <p>Sample supplies and shelter information.</p>
+          </div>
+          <button class="primary-button" id="addResource">+ Add Resource</button>
+        </div>
+        <div class="panel" id="resourceDirectory"></div>
+      </section>
+
+      <section class="page" id="requests">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">RESOURCE FULFILMENT</p>
+            <h1>Resource Requests</h1>
+            <p>Demonstration resource requirements.</p>
+          </div>
+        </div>
+        <div class="panel" id="requestDirectory"></div>
+      </section>
+
+      <section class="page" id="missing">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">WELFARE MANAGEMENT</p>
+            <h1>Missing Persons</h1>
+            <p>Fictional demonstration cases only.</p>
+          </div>
+        </div>
+        <div class="demo-banner">Never enter real children's personal details or photographs into this prototype.</div>
+        <div class="panel" id="missingDirectory"></div>
+      </section>
+
+      <section class="page" id="routes">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ROUTE INTELLIGENCE</p>
+            <h1>Safe Route System</h1>
+            <p>Route-planning interface demonstration.</p>
+          </div>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <h3>Route Planner</h3>
+            <form id="routeForm">
+              <label>Starting Point</label>
+              <input required placeholder="Demo starting point">
+              <label>Destination</label>
+              <input required placeholder="Demo destination">
+              <button class="primary-button">Preview Demo Route</button>
+            </form>
+            <div id="routeResult"></div>
+          </article>
+          <article class="panel">
+            <h3>Routing Intelligence</h3>
+            <p>Real routing requires verified geographic and hazard data. This prototype does not provide real-world safe-route guidance.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="assistant">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">INTELLIGENCE</p>
+            <h1>EmergencyLink Assistant</h1>
+            <p>Explore the sample platform data.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div id="chatMessages" class="chat-messages">
+            <p><strong>Assistant:</strong> Hello! Ask me about demo incidents, helpers or resources.</p>
+          </div>
+          <form id="chatForm">
+            <input id="chatInput" placeholder="Ask a question..." required>
+            <button class="primary-button">Send</button>
+          </form>
+          <small>This is a basic scripted demo assistant, not a real AI system.</small>
+        </div>
+      </section>
+
+      <section class="page" id="analytics">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">NETWORK INTELLIGENCE</p>
+            <h1>Analytics</h1>
+            <p>Illustrative incident statistics.</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total Demo Incidents</span><h2 id="analyticsTotal">0</h2></article>
+          <article class="stat-card"><span>Active Incidents</span><h2 id="analyticsActive">0</h2></article>
+          <article class="stat-card"><span>Incident Categories</span><h2>6</h2></article>
+        </div>
+        <div class="panel" id="analyticsBreakdown"></div>
+      </section>
+
+      <section class="page" id="simulator">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">SCENARIO PLANNING</p>
+            <h1>Emergency Simulator</h1>
+            <p>Explore fictional what-if scenarios.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <label>Choose a scenario</label>
+          <select id="scenario">
+            <option value="Flood">Flood</option>
+            <option value="Fire">Fire</option>
+            <option value="Cyclone">Cyclone</option>
+            <option value="Earthquake">Earthquake</option>
+          </select>
+          <button class="primary-button" id="runSimulation">Run Simulation</button>
+          <div id="simulationResult"></div>
+          <small>Illustrative scenario only. Not a prediction or operational assessment.</small>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      EmergencyLink · Student Prototype · Fictional Data Only
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+</body>
+</html>
