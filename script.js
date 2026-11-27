@@ -6,8 +6,8 @@
 const $ = (selector) => document.querySelector(selector);
 // SUPABASE DATABASE CONNECTION
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+  https://dkvyyulcgceilitmzrlu.supabase.co,
+  sb_publishable_x3M50WWBOjucJPDR_cnPLQ_wByYMuvZ
 );
 
 console.log("EmergencyLink database client initialized!");
