@@ -972,6 +972,12 @@ body.light-mode .map-container {
     gap: 8px;
   }
 
+   /* LAYOUT FIX */
+.main-area {
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  transition: margin-left .25s ease;
+}
   .breadcrumb strong {
     font-size: 14px;
   }
