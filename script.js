@@ -4,7 +4,13 @@
 /* EMERGENCYLINK — DEMONSTRATION ENGINE */
 
 const $ = (selector) => document.querySelector(selector);
+// SUPABASE DATABASE CONNECTION
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
+console.log("EmergencyLink database client initialized!");
 const titles = {
   dashboard: "Overview",
   report: "Report Emergency",
